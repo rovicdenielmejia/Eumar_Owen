@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import { floorPlanImage } from '../constants/assets'
 import Lightbox from './Lightbox'
 
@@ -8,7 +8,7 @@ const FloorPlan = ({ highlight, embedded = false }) => {
   const image = (
     <button
       type="button"
-      className={embedded ? 'w-full text-left cursor-zoom-in' : 'paper-card rounded-2xl p-3 w-full text-left cursor-zoom-in'}
+      className={'paper-card rounded-2xl p-3 w-full text-left cursor-zoom-in'}
       onClick={() => setOpen(true)}
     >
       <img
@@ -17,7 +17,7 @@ const FloorPlan = ({ highlight, embedded = false }) => {
         className="w-full h-auto rounded-lg bg-white border"
         style={{ borderColor: '#ece7dc' }}
       />
-      <p className="text-[#7a7468] text-xs text-center mt-3">
+      <p className="text-secondary text-xs text-center mt-3">
         {highlight ? `${highlight} is your table. ` : ''}Tap to zoom.
       </p>
     </button>

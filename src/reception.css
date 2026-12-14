@@ -1,0 +1,121 @@
+.reception, .invite-floral-canvas {
+  --color-primary: #363e30;
+  --color-secondary: #606550;
+  --color-gold: #a08a52;
+  --color-border: #a28f604d;
+  --color-border-light: #a28f602e;
+  --color-input: #fffdf7;
+  --color-surface-strong: #fffcf5;
+  --color-accent-muted: #eee9d9;
+  position: relative;
+  isolation: isolate;
+  color: var(--color-primary);
+  background: #fcf9f0;
+  font-family: Lora, Georgia, serif;
+}
+
+/* Anchor each half independently so portrait screens retain both corners. */
+:is(.reception, .invite-floral-canvas)::before,
+:is(.reception, .invite-floral-canvas)::after {
+  content: '';
+  position: fixed;
+  inset: 0 0 50%;
+  z-index: -1;
+  pointer-events: none;
+  background: url('/ivory-corners.png') right top / auto min(100dvh, 110vw) no-repeat;
+  opacity: 0.4;
+}
+
+:is(.reception, .invite-floral-canvas)::after {
+  inset: 50% 0 0;
+  background-position: left bottom;
+}
+
+.invitation {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-inline: -1rem;
+  padding: clamp(36px, 10vw, 54px) 10px 44px;
+
+  text-align: center;
+  text-transform: uppercase;
+  font: 500 clamp(10px, 2.55vw, 12px)/1.32 Georgia, serif;
+  letter-spacing: .055em;
+}
+
+
+
+.invitation h1 {
+  margin: .36em 0 .42em;
+  font: 500 min(17vw, 78px)/.98 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: .055em;
+  text-indent: .055em;
+}
+
+.conjunction {
+  display: block;
+  position: relative;
+  margin: .28em auto;
+  width: 4.3em;
+  color: var(--color-gold);
+  text-transform: lowercase;
+  font: 400 min(9vw, 42px)/1.1 Allura, cursive;
+  letter-spacing: 0;
+  text-indent: 0;
+}
+.conjunction svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+.wedding-date {
+  display: flex;
+  justify-content: center;
+  margin: .8em 0 .65em;
+  font: 600 min(4.3vw, 20px)/1 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: 0;
+}
+.wedding-date span { padding-inline: .5em; }
+.wedding-date span + span { border-left: 1px solid #b9aa86; }
+.event-details {
+  display: grid;
+  gap: 12px;
+  margin: 24px 8px 0;
+}
+@media (min-width: 640px) {
+  .event-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.event-details > div {
+  background: #fffdf6d9;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 16px 6px;
+}
+.event-details h2 {
+  color: #796435;
+  font: 500 11px/1.4 Lora, Georgia, serif;
+  letter-spacing: .16em;
+}
+.event-details strong {
+  display: block;
+  font: 600 18px/1.15 'Cormorant Garamond', Georgia, serif;
+  margin: 8px auto 5px;
+  text-wrap: balance;
+}
+
+.reception .caption {
+  color: var(--color-secondary);
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.reception input::placeholder { color: #777563; }
+.reception input:focus { box-shadow: 0 0 0 3px #a08a522e; }
+.reception .paper-card { box-shadow: 0 8px 24px #6556310a; }
+@media (min-width: 480px) {
+  .invitation { margin-top: 32px; box-shadow: 0 8px 36px #67512d0f; }
+}

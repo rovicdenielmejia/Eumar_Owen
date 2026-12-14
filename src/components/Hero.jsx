@@ -1,38 +1,32 @@
-﻿import { event } from '../data/event'
+import { event } from '../data/event'
 
-const Hero = () => {
+export default function Hero() {
   return (
-    <section className="pt-10 pb-2 px-1 animate-fade-in text-center">
-      <p className="font-cinzel text-[10px] uppercase tracking-[0.28em] text-secondary">
-        Seat Finder
-      </p>
-
-      <div className="mt-5 space-y-1">
-        <h1 className="font-cinzel text-[40px] leading-none tracking-[0.16em] text-primary">
-          {event.first.toUpperCase()}
-        </h1>
-        <p className="font-script text-[42px] leading-none text-[var(--color-gold)]">and</p>
-        <h1 className="font-cinzel text-[40px] leading-none tracking-[0.16em] text-primary">
-          {event.second.toUpperCase()}
-        </h1>
-      </div>
-
-      <div className="invite-rule my-5">
-        <span className="font-script text-2xl leading-none">•</span>
-      </div>
-
-      <p className="font-cinzel text-[11px] uppercase tracking-[0.2em] text-secondary leading-relaxed">
-        Find your table for the reception
-      </p>
-
-      <div className="mt-4 space-y-1">
-        <p className="font-cinzel text-[12px] tracking-[0.14em] text-primary">
-          {event.dateLine}
-        </p>
-        <p className="text-secondary text-sm tracking-wide">{event.reception.name} · {event.reception.place}</p>
+    <section className="invitation motion-safe:animate-fade-in">
+      <p>Together with<br />their families &amp; friends</p>
+      <h1>
+        {event.first}
+        <span className="conjunction">
+          <svg viewBox="0 0 200 46" aria-hidden="true">
+            <path d="M1 32 C13 18 47 41 78 28 M121 30 C143 42 183 20 199 30" />
+          </svg>
+          and
+        </span>
+        {event.second}
+      </h1>
+      <div className="event-details">
+        <div className="sm:col-span-2">
+          <h2>Date</h2>
+          <p className="wedding-date">{event.dateLine.split('?').map(part => <span key={part}>{part.trim()}</span>)}</p>
+        </div>
+        {['ceremony', 'reception'].map(key => (
+          <div key={key}>
+            <h2>{key}</h2>
+            <strong>{event[key].name}</strong>
+            <p>{event[key].place}</p>
+          </div>
+        ))}
       </div>
     </section>
   )
 }
-
-export default Hero

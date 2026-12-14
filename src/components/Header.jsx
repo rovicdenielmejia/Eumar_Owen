@@ -1,27 +1,10 @@
-﻿import { Link, useLocation } from 'react-router-dom'
-
-const Header = () => {
-  const onHome = useLocation().pathname === '/'
-  const href = (id) => (onHome ? `#${id}` : `/#${id}`)
-
+export default function Header() {
   return (
-    <header
-      className="sticky top-0 z-40 backdrop-blur-md border-b"
-      style={{ background: 'var(--color-header)', borderColor: 'var(--color-border-light)' }}
-    >
-      <div className="max-w-lg mx-auto px-4 py-3 flex items-center justify-between">
-        <Link to="/" className="flex items-baseline gap-2">
-          <span className="font-cinzel text-sm tracking-[0.2em] text-primary">E</span>
-          <span className="font-script text-xl leading-none text-[var(--color-gold)]">and</span>
-          <span className="font-cinzel text-sm tracking-[0.2em] text-primary">R</span>
-        </Link>
-        <nav className="flex items-center gap-4 text-[10px] uppercase tracking-[0.18em] text-secondary">
-          <a href={href('seats')} className="hover:text-primary">Find seat</a>
-          <a href={href('floor')} className="hover:text-primary">Floor plan</a>
-        </nav>
+    <header className="sticky top-0 z-30 backdrop-blur-sm border-b border-border bg-[#fffaf0]/95">
+      <div className="flex flex-wrap justify-center items-center gap-x-3 px-3 py-4 text-sm md:text-base tracking-[0.08em] uppercase font-medium">
+        Seat Finder <span className="text-[#a08a52]">|</span>
+        <a href="https://venuelle.vercel.app" target="_blank" rel="noopener noreferrer" className="text-secondary hover:underline">Powered by Venuelle</a>
       </div>
     </header>
   )
 }
-
-export default Header

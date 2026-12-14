@@ -1,32 +1,25 @@
-const Florals = () => (
-  <>
-    <svg className="floral-svg floral-tr" viewBox="0 0 260 260" fill="none" aria-hidden="true">
-      <g stroke="#8FA184" strokeWidth="1.1" strokeLinecap="round">
-        <path d="M168 28c18 8 28 26 24 42-16-6-34-2-46 12 8-20 8-38 22-54z" />
-        <path d="M196 46c22 2 36 18 34 36-18-2-34 6-44 20 4-22 2-40 10-56z" />
-        <path d="M214 78c16 14 16 34 4 48-12-12-28-14-42-6 10-18 22-32 38-42z" />
-        <path d="M150 70c8 22-2 40-20 48 14-8 30-6 42 6-4-22-8-40-22-54z" />
-        <circle cx="188" cy="62" r="7" />
-        <circle cx="214" cy="96" r="5" />
-        <path d="M120 96c28 18 70 16 108 2" />
-        <path d="M142 118c22 28 18 62-4 84" />
-        <path d="M168 132c8 26 2 52-16 70" />
-        <path d="M198 140c18 16 28 40 22 66" />
-      </g>
-    </svg>
-    <svg className="floral-svg floral-bl" viewBox="0 0 260 260" fill="none" aria-hidden="true">
-      <g stroke="#A89878" strokeWidth="1.1" strokeLinecap="round">
-        <path d="M168 28c18 8 28 26 24 42-16-6-34-2-46 12 8-20 8-38 22-54z" />
-        <path d="M196 46c22 2 36 18 34 36-18-2-34 6-44 20 4-22 2-40 10-56z" />
-        <path d="M214 78c16 14 16 34 4 48-12-12-28-14-42-6 10-18 22-32 38-42z" />
-        <path d="M150 70c8 22-2 40-20 48 14-8 30-6 42 6-4-22-8-40-22-54z" />
-        <circle cx="188" cy="62" r="7" />
-        <circle cx="214" cy="96" r="5" />
-        <path d="M120 96c28 18 70 16 108 2" />
-        <path d="M142 118c22 28 18 62-4 84" />
-      </g>
-    </svg>
-  </>
-)
+function Blossom({ x, y, scale, angle }) {
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${angle}) scale(${scale})`}>
+      {[0, 90, 180, 270].map(rotation => (
+        <g key={rotation} transform={`rotate(${rotation})`}>
+          <path d="M0 0 C-6 -8 -26 -11 -26 -31 Q-25 -49 -16 -47 C-7 -46 -4 -58 6 -53 Q12 -49 18 -50 C33 -46 29 -23 18 -15 Q12 -10 0 0Z" />
+          <path d="M0 0 Q-7 -20 -18 -31 M1 -2 Q9 -22 18 -25 M-23 -32 Q-21 -40 -13 -43 M5 -9 L7 -17" strokeWidth=".65" />
+        </g>
+      ))}
+      <circle r="3" />
+    </g>
+  )
+}
 
-export default Florals
+export default function Florals() {
+  return ['top', 'bottom'].map(side => (
+    <svg key={side} className={`bouquet bouquet-${side}`} viewBox="0 0 230 190" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
+      <path d="M240 115Q174 89 134 42T24 -12 M222 87Q156 40 174 -8" />
+      <Blossom x={63} y={-13} scale={0.87} angle={-29} />
+      <Blossom x={143} y={43} scale={0.9} angle={24} />
+      <Blossom x={209} y={-6} scale={0.94} angle={-17} />
+      <Blossom x={218} y={106} scale={1.03} angle={15} />
+    </svg>
+  ))
+}

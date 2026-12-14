@@ -1,10 +1,17 @@
-﻿import { useParams, useNavigate } from 'react-router-dom'
+import { useLayoutEffect } from 'react'
+import { useParams, useNavigate } from 'react-router-dom'
 import { guests, getTableArea } from '../data/guests'
 import FloorPlan from './FloorPlan'
+import Footer from './Footer'
 import Header from './Header'
 
 const TableDetail = () => {
   const { tableName } = useParams()
+
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+  }, [tableName])
+
   const navigate = useNavigate()
   const decodedTableName = decodeURIComponent(tableName || '')
   const tableGuests = guests.filter(g => g.table === decodedTableName)
@@ -13,22 +20,23 @@ const TableDetail = () => {
 
   if (tableGuests.length === 0) {
     return (
-      <div className="min-h-screen flex flex-col" style={{ background: 'var(--color-page)' }}>
+      <div className="reception min-h-screen flex flex-col">
         <Header />
-        <div className="max-w-lg mx-auto w-full px-4 py-8">
+        <div className="max-w-md mx-auto w-full px-4 py-8">
           <button onClick={() => navigate('/')} className="mb-6 text-secondary">Back</button>
           <div className="paper-card rounded-2xl p-6 text-center">
             <p className="text-secondary">That table is not on the seating plan.</p>
           </div>
         </div>
+        <Footer />
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: 'var(--color-page)' }}>
+    <div className="reception min-h-screen flex flex-col">
       <Header />
-      <div className="max-w-lg mx-auto w-full px-4 py-6 space-y-5 pb-10">
+      <div className="max-w-md mx-auto w-full px-4 py-6 space-y-5 pb-10">
         <button
           onClick={() => navigate('/')}
           className="flex items-center gap-2 text-secondary hover:text-primary"
@@ -73,6 +81,7 @@ const TableDetail = () => {
 
         <FloorPlan highlight={decodedTableName} />
       </div>
+      <Footer />
     </div>
   )
 }
