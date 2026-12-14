@@ -30,10 +30,9 @@ const Lightbox = ({ isOpen, onClose, src, alt = 'Floor plan' }) => {
   }, [isOpen, onClose])
 
   const handleWheel = (e) => {
-    e.preventDefault()
     const delta = e.deltaY > 0 ? -0.1 : 0.1
     setScale(prev => Math.min(Math.max(prev + delta, 1), 4))
-    if (scale <= 1) setPosition({ x: 0, y: 0 })
+    if (scale + delta <= 1) setPosition({ x: 0, y: 0 })
   }
 
   const handleMouseDown = (e) => {
@@ -53,6 +52,7 @@ const Lightbox = ({ isOpen, onClose, src, alt = 'Floor plan' }) => {
 
   const handleTouchStart = (e) => {
     if (e.touches.length === 2) {
+      setIsDragging(true)
       const touchDistance = Math.hypot(
         e.touches[0].clientX - e.touches[1].clientX,
         e.touches[0].clientY - e.touches[1].clientY
@@ -69,7 +69,6 @@ const Lightbox = ({ isOpen, onClose, src, alt = 'Floor plan' }) => {
   }
 
   const handleTouchMove = (e) => {
-    e.preventDefault()
     if (e.touches.length === 2) {
       const touchDistance = Math.hypot(
         e.touches[0].clientX - e.touches[1].clientX,
@@ -91,7 +90,8 @@ const Lightbox = ({ isOpen, onClose, src, alt = 'Floor plan' }) => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center"
+      data-dragging={isDragging}
+      className="plan-viewer fixed inset-0 z-50 touch-none overflow-hidden flex items-center justify-center"
       style={{ background: 'rgba(28, 32, 24, 0.94)' }}
       onClick={onClose}
       onWheel={handleWheel}
@@ -106,8 +106,8 @@ const Lightbox = ({ isOpen, onClose, src, alt = 'Floor plan' }) => {
       <div className="absolute top-4 left-4 right-4 flex justify-between z-10">
         <button
           onClick={(e) => { e.stopPropagation(); onClose() }}
-          className="w-10 h-10 rounded-full flex items-center justify-center"
-          style={{ background: 'rgba(251,248,242,0.16)', color: '#FBF8F2' }}
+          className="w-11 h-11 rounded-full flex items-center justify-center"
+          style={{ background: 'rgba(62,69,54,0.94)', color: '#FBF8F2' }}
           aria-label="Close"
         >
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -117,8 +117,8 @@ const Lightbox = ({ isOpen, onClose, src, alt = 'Floor plan' }) => {
         <div className="flex gap-2">
           <button
             onClick={(e) => { e.stopPropagation(); setScale(prev => Math.min(prev + 0.5, 4)) }}
-            className="w-10 h-10 rounded-full"
-            style={{ background: 'rgba(251,248,242,0.16)', color: '#FBF8F2' }}
+            className="w-11 h-11 rounded-full"
+            style={{ background: 'rgba(62,69,54,0.94)', color: '#FBF8F2' }}
             aria-label="Zoom in"
           >
             +
@@ -129,8 +129,8 @@ const Lightbox = ({ isOpen, onClose, src, alt = 'Floor plan' }) => {
               setScale(prev => Math.max(prev - 0.5, 1))
               if (scale <= 1.5) setPosition({ x: 0, y: 0 })
             }}
-            className="w-10 h-10 rounded-full"
-            style={{ background: 'rgba(251,248,242,0.16)', color: '#FBF8F2' }}
+            className="w-11 h-11 rounded-full"
+            style={{ background: 'rgba(62,69,54,0.94)', color: '#FBF8F2' }}
             aria-label="Zoom out"
           >
             −
@@ -139,20 +139,20 @@ const Lightbox = ({ isOpen, onClose, src, alt = 'Floor plan' }) => {
       </div>
 
       {scale === 1 && (
-        <p className="absolute bottom-6 left-0 right-0 text-center text-sm" style={{ color: 'rgba(251,248,242,0.7)' }}>
+        <p className="absolute bottom-4 left-0 right-0 text-center text-sm" style={{ color: 'rgba(251,248,242,0.7)' }}>
           Scroll or pinch to zoom
         </p>
       )}
 
       <div
-        className="max-w-full max-h-full overflow-hidden px-4"
+        className="absolute inset-x-3 top-[72px] bottom-14 flex items-center justify-center overflow-hidden"
         onClick={(e) => e.stopPropagation()}
         style={{ cursor: scale > 1 ? (isDragging ? 'grabbing' : 'grab') : 'default' }}
       >
         <img
           src={src}
           alt={alt}
-          className="max-w-screen-sm max-h-[85vh] object-contain select-none"
+          className="max-w-full max-h-full object-contain select-none"
           style={{ transform: `scale(${scale}) translate(${position.x / scale}px, ${position.y / scale}px)` }}
           draggable={false}
         />

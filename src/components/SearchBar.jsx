@@ -26,7 +26,7 @@ const SearchBar = ({ value, onChange, onClear, autoFocus, onKeyDown, onFocus }) 
         autoCorrect="off"
         spellCheck={false}
         enterKeyHint="search"
-        className="w-full pl-12 pr-12 py-4 rounded-2xl text-primary text-base transition-all"
+        className="w-full pl-12 pr-14 py-4 rounded-2xl text-primary text-base transition-all"
         style={{
           background: 'var(--color-input)',
           border: '1px solid var(--color-border)',
@@ -36,7 +36,7 @@ const SearchBar = ({ value, onChange, onClear, autoFocus, onKeyDown, onFocus }) 
       {value && (
         <button
           onClick={onClear}
-          className="absolute right-4 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full flex items-center justify-center"
+          className="absolute right-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full flex items-center justify-center"
           style={{ background: 'var(--color-accent-muted)', border: '1px solid var(--color-border)' }}
           aria-label="Clear search"
         >

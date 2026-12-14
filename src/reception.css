@@ -22,7 +22,8 @@
   inset: 0 0 50%;
   z-index: -1;
   pointer-events: none;
-  background: url('/ivory-corners.png') right top / auto min(100dvh, 110vw) no-repeat;
+  background: url('/ivory-corners.png') right top / auto min(100vh, 110vw) no-repeat;
+  background-size: auto min(100dvh, 110vw);
   opacity: 0.4;
 }
 
@@ -43,8 +44,6 @@
   font: 500 clamp(10px, 2.55vw, 12px)/1.32 Georgia, serif;
   letter-spacing: .055em;
 }
-
-
 
 .invitation h1 {
   margin: .36em 0 .42em;
@@ -118,4 +117,72 @@
 .reception .paper-card { box-shadow: 0 8px 24px #6556310a; }
 @media (min-width: 480px) {
   .invitation { margin-top: 32px; box-shadow: 0 8px 36px #67512d0f; }
+}
+
+#guest-search { scroll-margin-top: 5rem; }
+.guest-results {
+  max-height: 42vh;
+  max-height: 42dvh;
+  overflow-wrap: anywhere;
+}
+.reception header > div { font-size: clamp(11px, 3.5vw, 16px); }
+@media (max-height: 480px) {
+  .reception header { position: static; }
+  #guest-search { scroll-margin-top: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+@keyframes invitation-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes viewer-fade { from { opacity: 0; } to { opacity: 1; } }
+
+@keyframes flourish {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .invitation > p, .invitation h1, .event-details > div {
+    animation: invitation-rise 580ms cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+  .invitation h1 { animation-delay: 100ms; }
+  .conjunction path {
+    stroke-dasharray: 1;
+    animation: flourish 750ms ease-in-out 260ms backwards;
+  }
+  .event-details > div:first-child { animation-delay: 240ms; }
+  .event-details > div:nth-child(2) { animation-delay: 320ms; }
+  .event-details > div:nth-child(3) { animation-delay: 400ms; }
+
+  .search-feedback, .table-details > .paper-card {
+    animation: invitation-rise 240ms ease-out backwards;
+  }
+  .table-details > .paper-card + .paper-card { animation-delay: 80ms; }
+  .plan-viewer { animation: viewer-fade 180ms ease-out; }
+  .plan-viewer:not([data-dragging=true]) img {
+    transition: transform 150ms ease-out;
+  }
+  .reception button, .event-details > div {
+    transition: background-color 180ms, box-shadow 220ms, transform 180ms, color 180ms;
+  }
+  .reception button:active { transform: scale(.985); }
+  .guest-results button > [aria-hidden] { transition: transform 180ms; }
+  .guest-results button[aria-current=true] > [aria-hidden] { transform: translateX(3px); }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .event-details > div:hover, .reception button.paper-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px #65563118;
+  }
+  .guest-results button:hover > [aria-hidden] { transform: translateX(3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reception :is(button, input, a) { transition: none; }
 }

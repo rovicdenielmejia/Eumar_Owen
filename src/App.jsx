@@ -55,7 +55,7 @@ function HomePage() {
   }
 
   const scrollToSearch = () => {
-    requestAnimationFrame(() => searchRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+    requestAnimationFrame(() => searchRef.current?.querySelector("input")?.scrollIntoView({ behavior: 'auto', block: 'start' }))
   }
 
   useEffect(() => {
@@ -83,8 +83,8 @@ function HomePage() {
             />
           </div>
           {searchQuery.trim() && (searchResults.length ? (
-            <div className="paper-card rounded-2xl overflow-hidden">
-              <div className="max-h-[42dvh] overflow-y-auto overscroll-contain">
+            <div className="search-feedback paper-card rounded-2xl overflow-hidden">
+              <div className="guest-results overflow-y-auto overscroll-contain">
                 {searchResults.map((guest, index) => (
                   <button key={guest.id} aria-current={index === selectedIndex}
                     onClick={() => handleSelectGuest(guest)}
@@ -102,7 +102,7 @@ function HomePage() {
               </p>
             </div>
           ) : (
-            <p role="status" className="paper-card rounded-2xl p-6 text-center text-secondary">
+            <p role="status" className="search-feedback paper-card rounded-2xl p-6 text-center text-secondary">
               No guest found. Check the spelling or ask the reception team.
             </p>
           ))}

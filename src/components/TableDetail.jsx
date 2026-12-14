@@ -36,7 +36,7 @@ const TableDetail = () => {
   return (
     <div className="reception min-h-screen flex flex-col">
       <Header />
-      <div className="max-w-md mx-auto w-full px-4 py-6 space-y-5 pb-10">
+      <div className="table-details max-w-md mx-auto w-full px-4 py-6 space-y-5 pb-10">
         <button
           onClick={() => navigate('/')}
           className="flex items-center gap-2 text-secondary hover:text-primary"
