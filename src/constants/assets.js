@@ -1,1 +1,1 @@
-export const floorPlanImage = '/floor-plan.jpg'
+export { default as floorPlanImage } from '../../Floor-Plan.png'
