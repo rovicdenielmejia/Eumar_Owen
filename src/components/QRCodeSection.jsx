@@ -1,81 +1,44 @@
 import { QRCodeSVG } from 'qrcode.react'
+import { event } from '../data/event'
 
 const QRCodeSection = () => {
-  const baseUrl = 'https://angelika-at-18th.vercel.app'
+  const baseUrl = typeof window !== 'undefined' ? window.location.origin : ''
 
   const handleDownload = () => {
     const svg = document.getElementById('qr-code-svg')
     if (!svg) return
-
     const svgData = new XMLSerializer().serializeToString(svg)
     const canvas = document.createElement('canvas')
     const ctx = canvas.getContext('2d')
     const img = new Image()
-
     img.onload = () => {
       canvas.width = 400
       canvas.height = 400
-      ctx.fillStyle = '#FDF8F9'
+      ctx.fillStyle = '#FBF8F2'
       ctx.fillRect(0, 0, 400, 400)
       ctx.drawImage(img, 25, 25, 350, 350)
-
       const link = document.createElement('a')
-      link.download = 'angelika-joyce-cabacungan-agpalza-qr.png'
+      link.download = 'eumar-and-rowen-seat-finder.png'
       link.href = canvas.toDataURL('image/png')
       link.click()
     }
-
-    img.src = 'data:image/svg+xml;base64,' + btoa(svgData)
-  }
-
-  const handleOpenLink = () => {
-    window.open(baseUrl, '_blank')
+    img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgData)))
   }
 
   return (
-    <section className="py-6 animate-fade-in-up">
-      <div className="text-center space-y-4">
-        <h2 className="font-serif text-2xl font-medium text-primary">
-          Scan to Find Your Seat
-        </h2>
-        <p className="text-secondary text-sm">
-          Open the seat finder on your phone
-        </p>
-
-        <div className="rounded-2xl p-5 border inline-block shadow-soft" style={{ background: 'var(--color-surface)', borderColor: 'var(--color-border)' }}>
-          <div className="p-3 rounded-xl" style={{ background: 'var(--color-surface-strong)' }}>
-            <QRCodeSVG
-              id="qr-code-svg"
-              value={baseUrl}
-              size={180}
-              level="H"
-              includeMargin={false}
-              fgColor="#5C1A2E"
-            />
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-2 max-w-xs mx-auto">
-          <button
-            onClick={handleOpenLink}
-            className="px-6 py-3 rounded-xl transition-colors flex items-center justify-center gap-2"
-            style={{
-              background: 'var(--color-accent-muted)',
-              border: '1px solid var(--color-border)',
-              color: 'var(--color-primary)',
-            }}
-          >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-            </svg>
-            Open Seat Finder
-          </button>
-        </div>
-
-        <p className="text-xs text-secondary break-all">
-          {baseUrl}
-        </p>
+    <section className="py-6 text-center space-y-4">
+      <h2 className="font-serif text-3xl text-primary">Scan to find your seat</h2>
+      <p className="text-secondary text-sm">{event.first} and {event.second}</p>
+      <div className="paper-card rounded-2xl p-5 inline-block">
+        <QRCodeSVG id="qr-code-svg" value={baseUrl} size={180} level="H" fgColor="#3F4A36" bgColor="#FBF8F2" />
       </div>
+      <button
+        onClick={handleDownload}
+        className="px-6 py-3 rounded-xl text-sm"
+        style={{ background: 'var(--color-primary)', color: '#FBF8F2' }}
+      >
+        Download QR
+      </button>
     </section>
   )
 }

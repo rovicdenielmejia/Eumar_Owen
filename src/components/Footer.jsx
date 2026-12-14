@@ -1,21 +1,15 @@
+﻿import { event } from '../data/event'
+
 const Footer = () => {
   return (
-    <footer className="border-t mt-8" style={{ background: 'var(--color-surface-subtle)', borderColor: 'var(--color-border-light)' }}>
-      <div className="h-2 floral-strip"></div>
-      <div className="max-w-md mx-auto px-4 py-6">
-        <div className="text-center">
-          <p className="text-secondary text-xs uppercase tracking-[0.15em]">
-            Powered by{' '}
-            <a
-              href="https://venuelle.vercel.app"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary font-serif tracking-[0.08em] hover:underline"
-            >
-              Venuelle
-            </a>
-          </p>
-        </div>
+    <footer className="mt-6 border-t" style={{ borderColor: 'var(--color-border-light)' }}>
+      <div className="max-w-lg mx-auto px-4 py-6 text-center space-y-2">
+        <p className="font-script text-2xl text-[var(--color-gold)] leading-none">
+          {event.first} and {event.second}
+        </p>
+        <p className="text-secondary text-xs tracking-[0.14em] uppercase">
+          {event.dateLine} · {event.reception.name}
+        </p>
       </div>
     </footer>
   )
