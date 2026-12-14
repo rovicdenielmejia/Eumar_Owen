@@ -27,9 +27,10 @@ function HomePage() {
   }, [inviteId])
 
   useEffect(() => {
-    if (searchQuery) setSearchParams({ q: searchQuery })
-    else setSearchParams({})
-  }, [searchQuery, setSearchParams])
+    if ((searchParams.get('q') || '') !== searchQuery) {
+      setSearchParams(searchQuery ? { q: searchQuery } : {}, { replace: true })
+    }
+  }, [searchQuery, searchParams, setSearchParams])
 
   const searchResults = useMemo(() => {
     if (!searchQuery.trim()) return []

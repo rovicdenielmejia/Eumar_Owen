@@ -158,13 +158,35 @@ export const guests = [
   { id: 157, name: "Abraham Nicolas & Family", table: "Table 13", category: "Guest", notes: "" },
 ]
 
-export const tableOrder = ["VIP 1", "VIP 2", "VIP 3", "VIP 4", "Table 1", "Table 2", "Table 3", "Table 4", "Table 5", "Table 6", "Table 7", "Table 8", "Table 9", "Table 10", "Table 11", "Table 12", "Table 13"]
+// Names per Table.xlsx, row 19. A single listing can represent multiple guests.
+export const tableCounts = {
+  "VIP 1": 15,
+  "VIP 2": 16,
+  "VIP 3": 14,
+  "VIP 4": 15,
+  "Table 1": 10,
+  "Table 2": 10,
+  "Table 3": 10,
+  "Table 4": 9,
+  "Table 5": 12,
+  "Table 6": 8,
+  "Table 7": 10,
+  "Table 8": 8,
+  "Table 9": 10,
+  "Table 10": 9,
+  "Table 11": 10,
+  "Table 12": 10,
+  "Table 13": 9,
+  "Table 14": 0
+}
+
+export const tableOrder = Object.keys(tableCounts)
 
 export const tableAreas = {
   "VIP 1": "Right of the dance floor",
   "VIP 2": "Left of the dance floor",
-  "VIP 3": "Lower right, beside the dance floor",
-  "VIP 4": "Lower left, beside the dance floor",
+  "VIP 3": "Lower right, beside Buffet 1",
+  "VIP 4": "Lower left, beside Buffet 2",
   "Table 1": "Front left, near the stage",
   "Table 2": "Front right, near the stage",
   "Table 3": "Front center-left, beside the couple",
@@ -174,10 +196,11 @@ export const tableAreas = {
   "Table 7": "Left side",
   "Table 8": "Right side",
   "Table 9": "Left of VIP 2",
-  "Table 10": "Lower right",
+  "Table 10": "Right of VIP 1",
   "Table 11": "Left side",
   "Table 12": "Right side",
-  "Table 13": "Lower left"
+  "Table 13": "Lower left, above VIP 4",
+  "Table 14": "Lower right, above VIP 3"
 }
 
 export const getTableArea = (table) => tableAreas[table] || ''
@@ -195,11 +218,16 @@ export const getTables = () => {
   }))
 }
 
+const normalizeName = name => name.normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '')
+  .toLowerCase().replace(/[.]/g, '').trim().replace(/\s+/g, ' ')
+
 export const searchGuests = (query) => {
   if (!query || query.trim() === '') return []
-  const searchTerm = query.toLowerCase().trim()
+  const searchTerm = normalizeName(query)
+  if (!searchTerm) return []
   const getMatchPriority = (name) => {
-    const normalizedName = name.toLowerCase()
+    const normalizedName = normalizeName(name)
     if (normalizedName === searchTerm) return 0
     if (normalizedName.startsWith(searchTerm)) return 1
     if (normalizedName.split(' ').some(word => word.startsWith(searchTerm))) return 2
@@ -207,7 +235,7 @@ export const searchGuests = (query) => {
     return 4
   }
   return guests
-    .filter(guest => guest.name.toLowerCase().includes(searchTerm))
+    .filter(guest => normalizeName(guest.name).includes(searchTerm))
     .sort((a, b) => {
       const priorityA = getMatchPriority(a.name)
       const priorityB = getMatchPriority(b.name)

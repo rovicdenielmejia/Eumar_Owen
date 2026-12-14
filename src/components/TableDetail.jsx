@@ -1,6 +1,6 @@
 import { useLayoutEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import { guests, getTableArea } from '../data/guests'
+import { guests, getTableArea, tableCounts } from '../data/guests'
 import FloorPlan from './FloorPlan'
 import Footer from './Footer'
 import Header from './Header'
@@ -13,12 +13,13 @@ const TableDetail = () => {
   }, [tableName])
 
   const navigate = useNavigate()
-  const decodedTableName = decodeURIComponent(tableName || '')
+  const decodedTableName = tableName || ''
   const tableGuests = guests.filter(g => g.table === decodedTableName)
+  const count = tableCounts[decodedTableName]
   const area = getTableArea(decodedTableName)
   const [kind, num] = decodedTableName.split(' ')
 
-  if (tableGuests.length === 0) {
+  if (!Number.isInteger(count)) {
     return (
       <div className="reception min-h-screen flex flex-col">
         <Header />
@@ -52,7 +53,7 @@ const TableDetail = () => {
           <h2 className="font-serif text-7xl text-primary leading-none mt-1">{num}</h2>
           <p className="text-secondary text-sm mt-2">{area}</p>
           <p className="text-primary text-sm mt-3">
-            {tableGuests.length} {tableGuests.length === 1 ? 'guest' : 'guests'} at this table
+            {count} {count === 1 ? 'guest' : 'guests'} assigned
           </p>
         </div>
 
@@ -61,6 +62,7 @@ const TableDetail = () => {
             <h3 className="font-serif text-2xl text-primary">Seated here</h3>
           </div>
           <div className="p-4 space-y-1 max-h-96 overflow-y-auto">
+            {count === 0 && <p className="text-secondary text-sm">No guests assigned yet.</p>}
             {tableGuests.map((guest, index) => (
               <div
                 key={guest.id}
